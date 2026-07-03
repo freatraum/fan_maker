@@ -1,0 +1,41 @@
+.canvas-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgba(21, 63, 130, 0.08), transparent 36%),
+    linear-gradient(315deg, rgba(231, 184, 75, 0.14), transparent 42%),
+    #fffdf7;
+  box-shadow: var(--shadow);
+}
+
+.fan-svg {
+  width: min(100%, 1080px);
+  max-height: calc(100svh - 132px);
+  aspect-ratio: 1000 / 650;
+  border-radius: var(--radius);
+}
+
+.fan-cell {
+  cursor: pointer;
+  transition:
+    filter 160ms ease,
+    opacity 160ms ease;
+}
+
+.fan-cell:hover {
+  filter: saturate(1.08) brightness(1.04);
+}
+
+@media (max-width: 820px) {
+  .canvas-stage {
+    padding: 8px;
+  }
+
+  .fan-svg {
+    max-height: none;
+  }
+}
